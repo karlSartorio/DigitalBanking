@@ -1,4 +1,6 @@
-﻿using Microsoft.Extensions.Configuration;
+﻿using Banking.Infrastructure.Persistence;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using System;
 using System.Collections.Generic;
@@ -12,7 +14,14 @@ namespace Banking.Infrastructure
         // you can add the following registrations inside this method:
         public static IServiceCollection AddInfrastructure(this IServiceCollection services,  IConfiguration configuration)
         {
-            // Register your infrastructure services here
+            var connectionString = configuration
+                .GetConnectionString("DefaultConnection")
+                ?? throw new InvalidOperationException(
+                    "Database connection string not found.");
+
+            services.AddDbContext<BankingDbContext>(options =>
+                options.UseSqlServer(connectionString));
+
             return services;
         }
     }
