@@ -1,4 +1,6 @@
-﻿using Banking.Infrastructure.Persistence;
+﻿using Banking.Application.Interfaces.Persistence;
+using Banking.Infrastructure.Persistence;
+using Banking.Infrastructure.Repositories;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -21,6 +23,10 @@ namespace Banking.Infrastructure
 
             services.AddDbContext<BankingDbContext>(options =>
                 options.UseSqlServer(connectionString));
+
+            services.AddScoped<IAccountRepository, AccountRepository>();
+
+            services.AddScoped<IUnitOfWork, UnitOfWork>();
 
             return services;
         }

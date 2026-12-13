@@ -16,8 +16,9 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="Features\" />
-    <Folder Include="Interfaces\" />
+    <Folder Include="Features\Accounts\Commands\" />
+    <Folder Include="Features\Accounts\DTOs\" />
+    <Folder Include="Features\Accounts\Queries\" />
   </ItemGroup>
 
 </Project>
